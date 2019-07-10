@@ -1,0 +1,18 @@
+<%= stylesheet_link_tag 'layout/tournament/login', media: 'all', 'data-turbolinks-track': 'reload' %>
+
+<div class="login-block">
+  <div class="card card-container">
+    <!-- <img class="profile-img-card" src="//lh3.googleusercontent.com/-6V8xOA6M7BA/AAAAAAAAAAI/AAAAAAAAAAA/rzlHcD0KYwo/photo.jpg?sz=120" alt="" /> -->
+    <img id="profile-img" class="profile-img-card" src="//ssl.gstatic.com/accounts/ui/avatar_2x.png" />
+    <p id="profile-name" class="profile-name-card"></p>
+    <form class="form-signin">
+        <span id="reauth-email" class="reauth-email"></span>
+        <input type="email" id="inputEmail" class="form-control" placeholder="Email address" required autofocus>
+        <input type="password" id="inputPassword" class="form-control" placeholder="Password" required>
+        <%= link_to entry_tournament_path(id: @tournament.id, mode: "login"), style: "width: 100%" do %>
+          <button class="btn btn-lg btn-primary btn-block btn-signin" type="submit">ログイン</button>
+          <button class="btn btn-lg btn-primary btn-block btn-signin" type="submit">新規登録はこちら</button>
+        <% end %>
+    </form><!-- /form -->
+  </div><!-- /card-container -->
+</div><!-- /container -->

@@ -1,0 +1,44 @@
+<h4>メンバー情報入力</h4>
+<section>
+  <div class="form-row form-group">
+    <div class="form-holder col-md-8">
+      <label for="">
+      氏名
+      </label>
+      <input type="text" class="form-control">
+    </div>
+    <div class="form-holder col-md-8">
+      <label for="">
+      ふりがな
+      </label>
+      <input type="text" class="form-control">
+    </div>
+    <div class="form-holder col-md-8">
+      <label for="">
+      生年月日
+      </label>
+      <input type="text" class="form-control">
+    </div>
+    <div class="form-holder col-md-8">
+      <label for="">
+      　学年
+      </label>
+      <input type="text" class="form-control">
+    </div>
+    <% if @mode == "login" %>
+      <div class="form-holder col-md-8 checkbox">
+        <label>
+          <input type="checkbox"> 保存する
+          <span class="checkmark"></span>
+        </label>
+      </div>
+    <% end %>
+
+    <div class="form-holder col-md-8 " style="margin-top: 10px;">
+      <%= link_to "#", class: "btn btn-xl btn-outline-info" do %>
+        <span class="fas fa-plus-circle"></span>
+        メンバーを追加する
+      <% end %>
+    </div>
+  </div>
+</section>

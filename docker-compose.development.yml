@@ -1,0 +1,32 @@
+version: '3'
+services:
+  nginx:
+    build: 0_nginx
+    ports:
+      - '8081:80'
+    volumes:
+      - ./0_nginx/log:/var/log/nginx
+    links:
+      - rails
+
+  rails:
+    build: 1_rails
+    environment:
+      RAILS_ENV: development
+      SECRET_KEY_BASE: hogehoge
+    volumes:
+      - ./1_rails:/usr/src/app
+    links:
+      - mysql
+
+  mysql:
+    image: mysql:5.6.27
+    container_name: entry_app_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 'pass'
+    ports:
+      - '3307:3306'
+    volumes:
+      - ./2_mysql/mysqlconf:/etc/mysql/conf.d
+      - ./2_mysql/mysql_data:/var/lib/mysql
+

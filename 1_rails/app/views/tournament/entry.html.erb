@@ -1,0 +1,93 @@
+<%= stylesheet_link_tag 'layout/tournament/entry', media: 'all', 'data-turbolinks-track': 'reload' %>
+
+<div class="container">
+  <div class="l-tournament-show-block--title"><%= @tournament.tournament_master.name %></div>
+
+  <% if @mode.blank? %>
+    <div style="height: calc(100vh - 200px);">
+      <%= render partial: "login" %>
+
+      <div class="text-center" style="margin-left: 20px;">
+        <%= link_to entry_tournament_path(id: @tournament.id, mode: "not-login"), class: "btn btn-xl btn-outline-warning" do %>
+          メンバー登録せずにエントリーする
+        <% end %>
+      </div>
+    </div>
+  <% else %>
+    <div class="wrapper container">
+      <form action="">
+        <div id="wizard">
+          <!-- SECTION 1 -->
+          <%= render partial: "entry_user_regist" %>
+
+          <!-- SECTION 2 -->
+          <%= render partial: "entry_member_regist" %>
+
+          <!-- SECTION 3 -->
+          <%= render partial: "entry_item_select" %>
+
+          <!-- SECTION 4 -->
+          <%= render partial: "entry_confirm" %>
+        </div>
+      </form>
+    </div>
+
+
+    <script type="text/javascript">
+      $(function(){
+      	$("#wizard").steps({
+              headerTag: "h4",
+              bodyTag: "section",
+              transitionEffect: "fade",
+              enableAllSteps: false,
+              transitionEffectSpeed: 500,
+              onStepChanging: function (event, currentIndex, newIndex) {
+                console.log(event, currentIndex, newIndex);
+                if ( newIndex === 1 ) {
+                    $('.steps ul').addClass('step-2');
+                } else {
+                    $('.steps ul').removeClass('step-2');
+                }
+                if ( newIndex === 2 ) {
+                    $('.steps ul').addClass('step-3');
+                } else {
+                    $('.steps ul').removeClass('step-3');
+                }
+
+                if ( newIndex === 3 ) {
+                    $('.steps ul').addClass('step-4');
+                    $('.actions ul').addClass('step-last');
+                } else {
+                    $('.steps ul').removeClass('step-4');
+                    $('.actions ul').removeClass('step-last');
+                }
+                return true;
+              },
+              labels: {
+                  finish: "この内容で申し込む",
+                  next: "次へ",
+                  previous: "戻る"
+              }
+          });
+          // Custom Steps Jquery Steps
+          $('.wizard > .steps li a').click(function(){
+          	$(this).parent().addClass('checked');
+      		$(this).parent().prevAll().addClass('checked');
+      		$(this).parent().nextAll().removeClass('checked');
+          });
+          // Custom Button Jquery Steps
+          $('.forward').click(function(){
+          	$("#wizard").steps('next');
+          })
+          $('.backward').click(function(){
+              $("#wizard").steps('previous');
+          })
+          // Checkbox
+          $('.checkbox-circle label').click(function(){
+              $('.checkbox-circle label').removeClass('active');
+              $(this).addClass('active');
+          })
+      })
+    </script>
+  <% end %>
+</div>
