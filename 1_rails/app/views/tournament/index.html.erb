@@ -1,147 +1,35 @@
+<%= stylesheet_link_tag 'layout/tournament/index', media: 'all', 'data-turbolinks-track': 'reload' %>
+
 <div class="container">
-  <div class="l-tournament-index-block--title"><%= @tournament.tournament_master.name %></div>
+  <div class="l-tournament-index-block--title">大会・イベント一覧</div>
 
   <div class="l-tournament-index-content-block">
-    <div>
-      <%# 画像 %>
-      <%= image_tag 'sample.jpg', class: "l-tournament-index-content-block--img" %>
-    </div>
-    <div class="col-md-6 table-responsive">
-      <table class="table">
-        <tr>
-          <th>日程：</th>
-          <td>
-            <% if @tournament.kind == 1 %>
-              <%= @tournament.schedule %><%= @tournament.rainy_flg %><br />
-              <% @tournament_details.each_with_index do |detail, index| %>
-                <div><%= index + 1 %>:&nbsp;&nbsp;<%= detail.start_time %> 〜 <%= detail.end_time %></div>
-              <% end %>
-            <% end %>
-          </td>
-        </tr>
-        <tr>
-          <th>申込期間：</th>
-          <td><%= @tournament.start_date %> 〜 <%= @tournament.end_date %></td>
-        </tr>
-        <tr>
-          <th>会場：</th>
-          <td>芦屋公園テニスコート</td>
-        </tr>
-      </table>
-    </div>
-  </div>
-
-  <div class="col-md-12 data-toggle="modal" data-target="#exampleModalCenter"">
-    <!-- Button trigger modal -->
-    <button type="button" class="btn btn-primary btn-lg l-tournament-index-content-block--btn-entry" data-toggle="modal" data-target="#exampleModalCenter">
-      エントリー
-    </button>
-  </div>
-
-  <%# サブタイトル %>
-  <div class="col-md-12"">
-    <div class="l-tournament-index-content-block--sub-title">
-      <%= @tournament.sub_title %>
-    </div>
-  </div>
-
-  <div class="col-md-12">
-    <section class="l-tournament-index-content-block--attention">
-      <font color="red"><b>【 エントリーの際のご注意 】</b></font><br>
-      <hr color="red"><font color="#333333"><b>■当イベントに参加する場合</b><br>
-      参加されるお子様の氏名でお申し込みください。<br>
-      複数人まとめてお申し込みされる際は参加者全員の情報を入力してください。</font><br>
-      <font color="red">※<b>メンバー・パートナー</b>についてはユーザー登録は必要ありません。</font><br>
-      <font color="red">※<b>申込期間終了後のキャンセルは直接お電話して下さい</b></font><br>
-    </section>
-  </div>
-
-  <div class="col-md-12" style="margin: 5px; 0">
-    <div class="l-tournament-index-title">
-      <p class="text-primary">参加資格</p>
-    </div>
-    <div style="margin: 5px;">幼稚園年少～１０歳までのテニス初心者</div>
-  </div>
-
-  <div class="col-md-12" style="margin: 5px; 0">
-    <div class="l-tournament-index-title">
-      <p class="text-primary">持ち物</p>
-    </div>
-    <div style="margin: 5px;">運動のできる服装・帽子・水筒・タオル・運動靴</div>
-  </div>
-
-  <div class="col-md-12">
-    <hr>
-  </div>
-
-  <div class="col-md-12">
-    <div class="panel panel-primary">
-      <div class="panel-heading">受付状況</div>
-      <div class="panel-body">
-        <% @tournament_details.each do |detail| %>
-          <table class="table table-bordered">
-            <caption class="thead-light">
-              <div style="border-left: solid 6px #2d8fdd;font-size: 18px; color: #666">日程：&nbsp;<%= detail.start_time %> 〜 <%= detail.end_time %></div>
-            </caption>
-            <tr class="info">
-              <th>参加費</th>
-              <th>定員</th>
-              <th>状況</th>
-            </tr>
-            <tr class="table-active">
-              <td><%= detail.fee %>円</td>
-              <td><%= detail.capacity %>名</td>
-              <td style="background: lightgreen">受付中</td>
-            </tr>
-          </table>
+    
+    <div class="container">
+    <div class="row">
+      <div class="d-flex justify-content-around" style="width: 100%; margin: 0 10px;">
+        <% @tournament.each do |t| %>
+            <div class="card text-dark col-md-4" style="margin-right: 15px;">
+              <div class="card-header bg-white" style="height: 75px;"><%= t.tournament_master.name %></div>
+              <div class="card-body">
+                <p class="card-text">日程：<%= t.schedule_date %></p>
+                <% if t.application_term == 2 %>
+                  <p class="card-text">申込期間：<%= t.start_date %></p>
+                <% elsif t.application_term == 1 %>
+                  <div class="d-flex">
+                    <p class="card-text">申込期間：</p><p class="l-home-index-accepting-box">受付中</p>
+                  </div>
+                <% end %>
+              </div>
+              <div class="card-footer bg-white text-center">
+                <%= link_to "詳細", tournament_path(id: t.id), class: "btn btn-info", style: "width: 50%" %>
+              </div>
+            </div>
         <% end %>
       </div>
     </div>
+
   </div>
-
-
-  <!-- Modal -->
-  <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered l-tournament-index-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h3 class="modal-title" id="exampleModalCenterTitle"><%= @tournament.tournament_master.name %></h3>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body">
-          お申し込みされるクラスを選択して下さい。（複数選択可）
-          <div class="btn-group2" data-toggle="buttons">
-            <% @tournament_details.each do |detail| %>
-              <label class="btn btn-default" style="margin: 10px;">
-                <table class="table table-bordered">
-                  <caption class="thead-light">
-                    <div style="font-size: 18px; color: #666">日程：&nbsp;<%= detail.start_time %> 〜 <%= detail.end_time %></div>
-                  </caption>
-                  <tr class="">
-                    <th>参加費</th>
-                    <th>状況</th>
-                  </tr>
-                  <tr class="">
-                    <td><%= detail.fee %>円</td>
-                    <td style="background: lightgreen">受付中</td>
-                  </tr>
-                </table>
-                <input type="checkbox" autocomplete="off" checked>
-              </label>
-            <% end %>
-          </div>
-
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">閉じる</button>
-          <button type="button" class="btn btn-primary">次へ</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
 </div>
 
 <script type="text/javascript">

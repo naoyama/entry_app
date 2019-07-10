@@ -11,4 +11,10 @@ Rails.application.routes.draw do
     end
   end
 
+  # 管理者画面
+  namespace "admin" do
+    get "/login", to: "users#login"
+    resources :entries, only: [:index, :show]
+  end
+
 end

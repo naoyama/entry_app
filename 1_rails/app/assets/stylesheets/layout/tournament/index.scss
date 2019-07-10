@@ -1,0 +1,64 @@
+/*------------------------------------------------------------
+ * ベース
+ *----------------------------------------------------------*/
+ @import "base/mixins";
+ @import "base/variables";
+ @import "base/global";
+
+.l-tournament-index-block--title {
+  border-bottom: solid 5px #7db4e6;/*左線*/
+  font-size: 24px;
+  margin: 10px 20px;
+}
+
+.l-tournament-index-content-block {
+  display: flex;
+  margin: 20px 0;
+  width: 100%;
+}
+
+.l-tournament-index-content-block--img {
+  width: 360px;
+  height: 200px;
+  object-fit: cover;
+}
+
+.l-tournament-index-content-block--sub-title {
+  margin: 10px 7em;
+}
+
+.l-tournament-index-content-block--btn-entry {
+  margin: 10px 0px;
+  width: 100%;
+}
+
+.l-tournament-index-content-block--attention {
+  border: 8px solid #EEE;
+  padding: 24px;
+  margin: 24px 0;
+}
+
+.l-tournament-index-reception-status {
+  background-color: #0094d4;
+  box-shadow: 0 3px 2px rgba(0,14,212,.2);
+  border-radius: 10px;
+  color: #FFF;
+  text-indent: 10px;
+  padding: 10px;
+}
+
+.l-tournament-index-title {
+  border-left: solid 6px #2d8fdd;
+  border-bottom: solid 1px #2d8fdd;
+  font-size: 16px;
+  line-height: 20px;
+  text-indent: 5px;
+  width: 100%;
+}
+
+.l-tournament-index-dialog {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+}
