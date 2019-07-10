@@ -1,0 +1,40 @@
+<%= stylesheet_link_tag 'layout/admin/tournament/index', media: 'all', 'data-turbolinks-track': 'reload' %>
+
+<div class="container">
+  <div class="l-tournament-index-block--title">大会・イベントの管理画面</div>
+
+  <div class="l-tournament-index-content-block">
+    
+    <div class="container">
+
+      <div style="width=100%; margin: 10px; text-align: center;">
+        <%= link_to "新規登録", new_admin_tournament_path, class: "btn btn-primary", style: "width: 50%" %>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">名称</th>
+            <th scope="col">日程</th>
+            <th scope="col">申し込み期間</th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @tournaments.each do |t| %>
+            <tr>
+              <th scope="row"><%= t.tournament_master.name %></th>
+              <td><%= t.schedule_date %></td>
+              <td><%= t.start_date %>〜<%= t.end_date %></td>
+              <td><%= link_to "詳細", admin_tournament_path(id: t.id), class: "btn btn-info" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script type="text/javascript">
+</script>
