@@ -1,0 +1,102 @@
+<%= stylesheet_link_tag 'layout/tournament/show', media: 'all', 'data-turbolinks-track': 'reload' %>
+
+<div class="container" style="margin-top: 110px">
+  <div class="l-tournament-show-block--title">
+    <%= @tournament.tournament_master.name %>
+    <%= link_to "編集", edit_admin_tournament_path(id: @tournament.id), class: "btn btn-success" %>
+  </div>
+
+  <div class="l-tournament-show-content-block">
+    <div>
+      <%# 画像 %>
+      <%= image_tag 'sample.jpg', class: "l-tournament-show-content-block--img" %>
+    </div>
+    <div class="col-md-6 table-responsive">
+      <table class="table">
+        <tr>
+          <th>日程：</th>
+          <td>
+            <% if @tournament.kind == 1 %>
+              <%= @tournament.schedule %><%= @tournament.rainy_flg %><br />
+              <% @tournament_details.each_with_index do |detail, index| %>
+                <div><%= index + 1 %>:&nbsp;&nbsp;<%= detail.start_time %> 〜 <%= detail.end_time %></div>
+              <% end %>
+            <% end %>
+          </td>
+        </tr>
+        <tr>
+          <th>申込期間：</th>
+          <td><%= @tournament.start_date %> 〜 <%= @tournament.end_date %></td>
+        </tr>
+        <tr>
+          <th>会場：</th>
+          <td>芦屋公園テニスコート</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <%# サブタイトル %>
+  <div class="col-md-12"">
+    <div class="l-tournament-show-content-block--sub-title">
+      <%= @tournament.sub_title %>
+    </div>
+  </div>
+
+  <div class="col-md-12">
+    <section class="l-tournament-show-content-block--attention">
+      <font color="red"><b>【 エントリーの際のご注意 】</b></font><br>
+      <hr color="red"><font color="#333333"><b>■当イベントに参加する場合</b><br>
+      参加されるお子様の氏名でお申し込みください。<br>
+      複数人まとめてお申し込みされる際は参加者全員の情報を入力してください。</font><br>
+      <font color="red">※<b>メンバー・パートナー</b>についてはユーザー登録は必要ありません。</font><br>
+      <font color="red">※<b>申込期間終了後のキャンセルは直接お電話して下さい</b></font><br>
+    </section>
+  </div>
+
+  <div class="col-md-12" style="margin: 5px; 0">
+    <div class="l-tournament-show-title">
+      <p class="text-primary">参加資格</p>
+    </div>
+    <div style="margin: 5px;">幼稚園年少～１０歳までのテニス初心者</div>
+  </div>
+
+  <div class="col-md-12" style="margin: 5px; 0">
+    <div class="l-tournament-show-title">
+      <p class="text-primary">持ち物</p>
+    </div>
+    <div style="margin: 5px;">運動のできる服装・帽子・水筒・タオル・運動靴</div>
+  </div>
+
+  <div class="col-md-12">
+    <hr>
+  </div>
+
+  <div class="col-md-12">
+    <div class="panel panel-primary">
+      <div class="panel-heading">受付状況</div>
+      <div class="panel-body">
+        <% @tournament_details.each do |detail| %>
+          <div style="border-left: solid 6px #2d8fdd;font-size: 18px; color: #666; margin: 5px 0;">日程：&nbsp;<%= detail.start_time %> 〜 <%= detail.end_time %></div>
+          <table class="table table-bordered">
+            <tr class="table-warning">
+              <th>参加費</th>
+              <th>定員</th>
+              <th>状況</th>
+            </tr>
+            <tr>
+              <td><%= detail.fee %>円</td>
+              <td><%= detail.capacity %>名</td>
+              <td style="background: lightgreen">受付中</td>
+            </tr>
+          </table>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+<script type="text/javascript">
+</script>

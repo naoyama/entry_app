@@ -15,6 +15,7 @@ Rails.application.routes.draw do
   namespace "admin" do
     get "/login", to: "users#login"
     resources :tournaments
+    resources :users
   end
 
 end

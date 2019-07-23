@@ -1,0 +1,38 @@
+<%= stylesheet_link_tag 'layout/admin/tournament/edit', media: 'all', 'data-turbolinks-track': 'reload' %>
+
+<div class="container">
+  <div class="l-tournament-show-block--title">ユーザの新規登録画面</div>
+
+  <div class="l-tournament-show-content-block">
+  
+    <div class="container">
+      <div class="form-row form-group">
+          <div class="form-holder col-md-8">
+            <label for="">
+            名前 *
+            </label>
+            <input type="text" class="form-control" value="">
+          </div>
+          <div class="form-holder col-md-8">
+            <label for="">
+            メールアドレス *
+            </label>
+            <input type="text" class="form-control" value="">
+          </div>
+          <div class="form-holder col-md-8">
+            <label for="">
+            パスワード *
+            </label>
+            <input type="password" class="form-control" value="">
+          </div>
+
+          <div class="form-holder col-md-8" style="margin-bottom: 18px">
+            <%= link_to "登録", admin_users_path, class: "btn btn-primary" %>
+          </div>
+
+        </div>
+
+      </div>
+    </div> <!-- container -->
+  </div> <!-- l-tournament-index-content-block -->
+</div>  <!-- container -->

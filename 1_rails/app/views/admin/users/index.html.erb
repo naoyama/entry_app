@@ -1,0 +1,55 @@
+<%= stylesheet_link_tag 'layout/admin/tournament/index', media: 'all', 'data-turbolinks-track': 'reload' %>
+
+<div class="container">
+  <div class="l-tournament-index-block--title">ユーザの管理画面</div>
+
+  <div class="l-tournament-index-content-block">
+    
+    <div class="container">
+
+      <div style="width=100%; margin: 10px; text-align: center;">
+        <%= link_to "新規登録", new_admin_user_path, class: "btn btn-primary", style: "width: 50%" %>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">名前</th>
+            <th scope="col">メールアドレス</th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">菊池涼介</th>
+            <td>ryousuke-kikuchi@carp.com</td>
+            <td><%= link_to "編集", edit_admin_user_path(id: 1), class: "btn btn-info" %></td>
+          </tr>
+
+          <tr>
+            <th scope="row">鈴木誠也</th>
+            <td>seiya-suzuki@carp.com</td>
+            <td><%= link_to "編集", edit_admin_user_path(id: 2), class: "btn btn-info" %></td>
+          </tr>
+          
+          <tr>
+            <th scope="row">西川龍馬</th>
+            <td>ryouma-nishikawa@carp.com</td>
+            <td><%= link_to "編集", edit_admin_user_path(id: 3), class: "btn btn-info" %></td>
+          </tr>
+          
+          <tr>
+            <th scope="row">緒方孝市</th>
+            <td>kouichi-ogata@carp.com</td>
+            <td><%= link_to "編集", edit_admin_user_path(id: 4), class: "btn btn-info" %></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script type="text/javascript">
+</script>

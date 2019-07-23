@@ -1,0 +1,89 @@
+<%= stylesheet_link_tag 'layout/admin/tournament/edit', media: 'all', 'data-turbolinks-track': 'reload' %>
+
+<div class="container">
+  <div class="l-tournament-show-block--title">大会・イベントの編集画面</div>
+
+  <div class="l-tournament-show-content-block">
+  
+    <div class="container">
+      <div class="form-row form-group">
+          <div class="form-holder col-md-8">
+            <label for="">
+            名前 *
+            </label>
+            <input type="text" class="form-control" value="<%= @tournament.tournament_master.name %>">
+          </div>
+          <div class="form-holder col-md-8">
+            <label for="">
+            日程 *
+            </label>
+            <input type="text" class="form-control" value="<%= @tournament.schedule %>">
+          </div>
+          <div class="form-holder col-md-8">
+            <label for="">
+            雨天について *
+            </label>
+            <input type="text" class="form-control" value="<%= @tournament.rainy_flg %>">
+          </div>
+
+          <div class="form-holder col-md-8">
+            <label for="">
+            申し込み期間(開始) *
+            </label>
+            <input type="text" class="form-control" value="<%= @tournament.application_start_date.strftime("%Y/%m/%d") %>">
+          </div>
+
+          <div class="form-holder col-md-8">
+            <label for="">
+            申し込み期間(終了) *
+            </label>
+            <input type="text" class="form-control" value="<%= @tournament.application_end_date.strftime("%Y/%m/%d") %>">
+          </div>
+
+          <div class="form-holder col-md-8">
+            <label for="">
+            会場 *
+            </label>
+            <input type="text" class="form-control" value="芦屋公園テニスコート">
+          </div>
+
+          <div class="form-holder col-md-8">
+            <label for="">
+            参加資格 *
+            </label>
+            <input type="text" class="form-control" value="幼稚園年少～１０歳までのテニス初心者">
+          </div>
+
+          <div class="form-holder col-md-8">
+            <label for="">
+            持ち物 *
+            </label>
+            <input type="text" class="form-control" value="運動のできる服装・帽子・水筒・タオル・運動靴">
+          </div>
+
+          <div class="form-holder col-md-8" style="margin-bottom: 18px">
+            <label for="">
+              説明
+            </label>
+            <%= text_area_tag(:attention, @tournament.sub_title, class: "form-control", rows: 10) %>
+          </div>
+
+          <div class="form-holder col-md-8" style="margin-bottom: 18px">
+            <label for="">
+              エントリーの際のご注意
+            </label>
+            <%= text_area_tag(:attention, "参加されるお子様の氏名でお申し込みください。\n 複数人まとめてお申し込みされる際は参加者全員の情報を入力してください。", class: "form-control", rows: 5) %>
+          </div>
+
+          <div class="form-holder col-md-8" style="margin-bottom: 18px">
+            <%= link_to "更新", admin_tournament_path(id: @tournament.id), class: "btn btn-primary" %>
+            &nbsp;
+            <%= link_to "削除", admin_tournament_path(id: @tournament.id), class: "btn btn-danger" %>
+          </div>
+
+        </div>
+
+      </div>
+    </div> <!-- container -->
+  </div> <!-- l-tournament-index-content-block -->
+</div>  <!-- container -->
