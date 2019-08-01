@@ -11,6 +11,10 @@ Rails.application.routes.draw do
     end
   end
 
+  # -------------------------------------------
+  # アカウント登録用のメール登録画面
+  resources :emails, only: [:new]
+
   # 管理者画面
   namespace "admin" do
     get "/login", to: "users#login"
