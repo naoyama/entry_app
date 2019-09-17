@@ -1,4 +1,30 @@
 <h4>登録内容確認</h4>
 <section>
-  ここに入力された内容が表示されます。
+  <div class="form-holder col-md-8">
+    <label for="">
+    氏名
+    </label>
+    <input type="text" class="form-control" value="<%= @user.name %>" readonly>
+  </div>
+  <hr />
+  <div class="form-holder col-md-8">
+    <label for="">
+    参加クラス
+    </label>
+    <% @tournament_details.each_with_index do |detail, index| %>
+      <% if index >= 1 %>
+        <% next %>
+      <% end %>
+      <table class="table table-bordered">
+        <tr class="table-warning">
+          <th style="width: 250px;">時間</th>
+          <th stlye="width: 200px;">参加費</th>
+        </tr>
+        <tr>
+          <td><%= detail.start_time %> 〜 <%= detail.end_time %></td>
+          <td><%= detail.fee %>円</td>
+        </tr>
+      </table>
+    <% end %>
+  </div>
 </section>

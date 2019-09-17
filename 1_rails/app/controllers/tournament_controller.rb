@@ -17,9 +17,9 @@ class TournamentController < ApplicationController
   def entry
     @mode = params[:mode]
     @tournament = Tournament.find(params[:id])
-    user1 = { "name": "錦織圭", "check1": false, "check2": true, "check3": false }
-    user2 = { "name": "西岡良仁", "check1": true, "check2": false, "check3": true }
-    @entry_list = [user1, user2]
+    @user = User.find(1)
+    user1 = { "name": @user.name, "check1": false, "check2": false, "check3": false }
+    @entry_list = [user1]
     @tournament_details = TournamentDetail.where(tournament_id: 1)
   end
 end

@@ -1,31 +1,32 @@
-<h4>メンバー選択画面</h4>
+<h4>クラス選択画面</h4>
 <section>
   <% @entry_list.each do |user| %>
     <div class="row" style="display: flex; width: 100%">
       <div class="lead"><%= user[:name] %></div>
-      <% @tournament_details.each do |detail| %>
-        <table class="table table-bordered">
-          <tr class="table-warning">
-            <th>時間</th>
-            <th>参加費</th>
-            <th>エントリー有無</th>
-          </tr>
-          <tr>
-            <td><%= detail.start_time %> 〜 <%= detail.end_time %></td>
-            <td><%= detail.fee %>円</td>
-            <td>
-              <label class="switch">
-                  <input type="checkbox" />
-                  <span class="label">
-                      <span class="on">する</span>
-                      <span class="separator"></span>
-                      <span class="off">しない</span>
-                  </span>
-              </label>
-            </td>
-          </tr>
-        </table>
-      <% end %>
     </div>
+
+    <% @tournament_details.each_with_index do |detail, index| %>
+      <table class="table table-bordered">
+        <tr class="table-warning">
+          <th style="width: 250px;">時間</th>
+          <th stlye="width: 200px;">参加費</th>
+          <th stlye="width: 300px;">エントリー有無</th>
+        </tr>
+        <tr>
+          <td><%= detail.start_time %> 〜 <%= detail.end_time %></td>
+          <td><%= detail.fee %>円</td>
+          <td>
+            <label class="switch">
+                <input type="checkbox" checked="<%= user[:check1] %>" />
+                <span class="label">
+                    <span class="on">する</span>
+                    <span class="separator"></span>
+                    <span class="off">しない</span>
+                </span>
+            </label>
+          </td>
+        </tr>
+      </table>
+    <% end %>
   <% end %>
 </section>

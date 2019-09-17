@@ -4,7 +4,7 @@
   <div class="l-tournament-index-block--title">大会・イベントの管理画面</div>
 
   <div class="l-tournament-index-content-block">
-    
+
     <div class="container">
 
       <div style="width=100%; margin: 10px; text-align: center;">
@@ -34,6 +34,46 @@
     </div>
 
   </div>
+
+  <div class="l-tournament-index-block--title">お知らせ</div>
+
+  <div class="l-tournament-index-content-block">
+
+    <div class="container">
+
+      <div style="width=100%; margin: 10px; text-align: center;">
+        <%= link_to "新規登録", new_admin_tournament_path, class: "btn btn-primary", style: "width: 50%" %>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">タイトル</th>
+            <th scope="col" rowspan="2">登録日</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>第20回芦屋市長杯ダブルステニストーナメント</td>
+              <td>2019/5/6</td>
+            </tr>
+            <tr>
+              <td>第１６回芦屋市体育協会長杯ミックスダブルステニス大会</td>
+              <td>2019/4/19</td>
+            </tr>
+            <tr>
+              <td>本日（2/11）のtotoキッズテニスは開催致します。</td>
+              <td>2019/2/11</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div style="height: 200px;">
+  &nbsp;
 </div>
 
 <script type="text/javascript">

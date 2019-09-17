@@ -29,4 +29,3 @@ services:
     volumes:
       - ./2_mysql/mysqlconf:/etc/mysql/conf.d
       - ./2_mysql/mysql_data:/var/lib/mysql
-

@@ -5,43 +5,43 @@
       <label for="">
       氏名 *
       </label>
-      <input type="text" class="form-control">
+      <input type="text" class="form-control" value="<%= @user.name %>">
     </div>
     <div class="form-holder col-md-8">
       <label for="">
       ふりがな *
       </label>
-      <input type="text" class="form-control">
+      <input type="text" class="form-control" value="<%= @user.name_kana %>">
     </div>
     <div class="form-holder col-md-8">
       <label for="">
       生年月日 *
       </label>
-      <input type="text" class="form-control">
+      <input type="text" class="form-control" value="<%= @user.birthday %>">
     </div>
     <div class="form-holder col-md-8">
       <label for="">
       電話番号 *
       </label>
-      <input type="text" class="form-control">
+      <input type="text" class="form-control" value="<%= @user.phone %>">
     </div>
     <div class="form-holder col-md-8">
       <label for="">
       メールアドレス *
       </label>
-      <input type="text" class="form-control">
+      <input type="text" class="form-control" value="<%= @user.email %>">
     </div>
     <div class="form-holder col-md-8">
       <label for="">
       所属
       </label>
-      <input type="text" class="form-control">
+      <input type="text" class="form-control" value="<%= @user.belong %>">
     </div>
     <div class="form-holder col-md-8" style="margin-bottom: 18px">
       <label for="">
         戦績
       </label>
-      <textarea name="" id="" class="form-control" placeholder="" style="height: 149px"></textarea>
+      <textarea name="" id="" class="form-control" placeholder="" style="height: 149px" value="<%= @user.result %>"></textarea>
     </div>
   </div>
 </section>

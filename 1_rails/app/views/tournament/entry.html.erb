@@ -6,12 +6,6 @@
   <% if @mode.blank? %>
     <div style="height: calc(100vh - 200px);">
       <%= render partial: "login" %>
-
-      <div class="text-center" style="margin-left: 20px;">
-        <%= link_to entry_tournament_path(id: @tournament.id, mode: "not-login"), class: "btn btn-xl btn-outline-warning" do %>
-          メンバー登録せずにエントリーする
-        <% end %>
-      </div>
     </div>
   <% else %>
     <div class="wrapper container">
@@ -42,7 +36,6 @@
               enableAllSteps: false,
               transitionEffectSpeed: 500,
               onStepChanging: function (event, currentIndex, newIndex) {
-                console.log(event, currentIndex, newIndex);
                 if ( newIndex === 1 ) {
                     $('.steps ul').addClass('step-2');
                 } else {
@@ -72,8 +65,8 @@
           // Custom Steps Jquery Steps
           $('.wizard > .steps li a').click(function(){
           	$(this).parent().addClass('checked');
-      		$(this).parent().prevAll().addClass('checked');
-      		$(this).parent().nextAll().removeClass('checked');
+        		$(this).parent().prevAll().addClass('checked');
+        		$(this).parent().nextAll().removeClass('checked');
           });
           // Custom Button Jquery Steps
           $('.forward').click(function(){

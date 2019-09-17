@@ -82,18 +82,25 @@
     <div class="panel panel-primary">
       <div class="panel-heading">受付状況</div>
       <div class="panel-body">
-        <% @tournament_details.each do |detail| %>
+        <% @tournament_details.each_with_index do |detail, index| %>
           <div style="border-left: solid 6px #2d8fdd;font-size: 18px; color: #666; margin: 5px 0;">日程：&nbsp;<%= detail.start_time %> 〜 <%= detail.end_time %></div>
           <table class="table table-bordered">
             <tr class="table-warning">
-              <th>参加費</th>
-              <th>定員</th>
+              <th style="width: 250px;">参加費</th>
+              <th style="width: 250px;">定員</th>
               <th>状況</th>
             </tr>
             <tr>
               <td><%= detail.fee %>円</td>
               <td><%= detail.capacity %>名</td>
-              <td style="background: lightgreen">受付中</td>
+              <td style="background: <%= index == 0 ? "lightgreen" : "lightgreen" %>; <%= index == 0 ? "color: ''" : "" %>">
+                <%= index == 0 ? "受付中" : "受付中" %>
+                <% if index == 10 %>
+                  <button type="button" class="btn btn-primary btn-warning" data-toggle="modal" style="color: white; float: right;" data-target="#exampleModalCenter" onClick="window.confirm('エントリーを取り消してよろしいですか？');">
+                    取り消し
+                  </button>
+                 <% end %>
+              </td>
             </tr>
           </table>
         <% end %>
