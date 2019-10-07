@@ -67,6 +67,7 @@ ActiveRecord::Schema.define(version: 2019_10_07_064516) do
   create_table "tournament_masters", options: "ENGINE=InnoDB DEFAULT CHARSET=utf8", force: :cascade do |t|
     t.string "name", null: false
     t.integer "start_year", null: false
+    t.text "image"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -77,8 +78,8 @@ ActiveRecord::Schema.define(version: 2019_10_07_064516) do
     t.integer "held_times", default: 0
     t.integer "division", default: 0
     t.integer "kind", default: 0
-    t.text "schedule"
-    t.integer "rainy", default: 1
+    t.text "schedule", null: false
+    t.integer "rainy", default: 0
     t.datetime "application_start_date", null: false
     t.datetime "application_end_date", null: false
     t.datetime "created_at", null: false
