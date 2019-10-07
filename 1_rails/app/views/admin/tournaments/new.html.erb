@@ -1,39 +1,328 @@
-<%= stylesheet_link_tag 'layout/admin/tournament/edit', media: 'all', 'data-turbolinks-track': 'reload' %>
+<%= stylesheet_link_tag 'layout/admin/tournament/new', media: 'all', 'data-turbolinks-track': 'reload' %>
 
-<div class="container">
-  <div class="l-tournament-show-block--title">お知らせ　新規登録</div>
+<%= form_for(@tournament, url: admin_tournaments_path) do |f| %>
+  <div class="container">
+    <div class="l-tournament-show-block--title">大会・イベントの新規登録画面</div>
 
-  <div class="l-tournament-show-content-block">
-
-    <div class="container">
-      <div class="form-row form-group">
+    <div class="l-tournament-show-content-block">
+    
+      <div class="container">
+        <div class="form-row form-group">
           <div class="form-holder col-md-8">
             <label for="">
-            タイトル *
+            名前 *
             </label>
-            <input type="text" class="form-control" value="">
+            <%= select_tag 'tournament[tournament_master_id]', options_for_select(@name_list.map{|name_list| [name_list.name, name_list.id]}), id: 'name', class: "form-control" %>
           </div>
-          <div class="form-holder col-md-8">
+          <div class="form-holder col-md-8 mt-3">
             <label for="">
-            内容 *
+            募集要項ファイル *
             </label>
-            <input type="text" class="form-control" value="">
+            <div class="field image">
+          
+              <div id="img_field" onClick="$('#file').click()" >
+        
+                <% if @tournament.image.attached? %>
+                  <%= image_tag @tournament.image %>
+                <% else %>
+                  <i class="fas fa-image"></i><i class="fas fa-file-upload add"></i>
+                <% end %>
+        
+              </div>
+                
+              <%= f.file_field :image, class: "image", style: "display:none;", id: "file"%>
+            </div>
           </div>
 
-          <div class="form-holder col-md-8" style="margin-bottom: 18px">
-            <%= link_to "更新", admin_tournament_path(id: 1), class: "btn btn-primary" %>
-            &nbsp;
-            <%= link_to "キャンセル", admin_tournament_path(id: 1), class: "btn btn-danger" %>
+          <div class="input-group col-md-8 mt-3">
+            <div class="input-group entry_time date" id="datetimepicker1">
+                <label for="datetimepicker1" class="pt-2 pr-2">申込開始日付*</label>
+                <%= text_field_tag "start_date" %>
+                <span class="input-group-append">
+                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                </span>
+            </div>
+            <div class="input-group entry_time date ml-3" id="datetimepicker2">
+                <%= text_field_tag "start_time" %>
+                <span class="input-group-append">
+                    <span class="input-group-text"><i class="fa fa-clock" aria-hidden="true"></i></span>
+                </span>
+            </div>
           </div>
 
-          <div class="form-holder col-md-8" style="height: 200px;">
-            &nbsp;
+          <div class="input-group col-md-8 mt-3">
+            <div class="input-group entry_time date" id="datetimepicker3">
+                <label for="datetimepicker3" class="pt-2 pr-2">申込終了日付*</label>
+                <%= text_field_tag "end_date" %>
+                <span class="input-group-append">
+                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                </span>
+            </div>
+            <div class="input-group entry_time date ml-3" id="datetimepicker4">
+              <%= text_field_tag "end_time" %>
+              <span class="input-group-append">
+                <span class="input-group-text"><i class="fa fa-clock" aria-hidden="true"></i></span>
+              </span>
+            </div>
           </div>
 
+          <div class="input-group col-md-12 mt-3">
+            <div class="l-tournament-show-title">
+              <p class="text-primary">クラス・種目</p>
+            </div>
+            <div class="input-group col-md-8 mt-3">
+              <div class="input-group entry_time date" id="datetimepicker7">
+                  <label for="datetimepicker7" class="pt-2 pr-2">日程*</label>
+                  <%= text_field_tag "tournament_details[schedule]" %>
+                  <span class="input-group-append">
+                      <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                  </span>
+              </div>
+            </div>
+            <div class="form-holder col-md-8 mt-3">
+              <label for="">
+              クラス・種目名*
+              </label>
+              <%= select_tag 'tournament_details[item_master_id]', options_for_select(@item_masters.map{|item| [item.name, item.id]}), id: 'item_master_id', class: "form-control" %>
+            </div>
 
-        </div>
+            <div class="form-holder col-md-8 mt-3">
+              <label for="">
+              カテゴリー*
+              </label>
+              <%= select_tag 'tournament_details[category_master_id]', options_for_select(@categorys.map{|item| [item.name, item.id]}), id: 'item_master_id', include_blank: true, class: "form-control" %>
+            </div>
 
-      </div>
-    </div> <!-- container -->
-  </div> <!-- l-tournament-index-content-block -->
-</div>  <!-- container -->
+            <div class="form-holder col-md-8 mt-3">
+              <label for="">
+              参加費*
+              </label>
+              <%= text_field_tag "tournament_details[fee]", "", { class: "form-control" } %>
+            </div>
+
+            <div class="form-holder col-md-8 mt-3">
+              <label for="">
+              定員*
+              </label>
+              <%= text_field_tag "tournament_details[capacity]", "", { class: "form-control" } %>
+            </div>
+
+            <div class="input-group col-md-8 mt-3">
+              <div class="input-group entry_time date" id="datetimepicker5">
+                  <label for="datetimepicker5" class="pt-2 pr-2">時間</label>
+                  <%= text_field_tag "tournament_details[schedule_start_time]" %>
+                  <span class="input-group-append">
+                      <span class="input-group-text"><i class="fa fa-clock"></i></span>
+                  </span>
+              </div>
+              <div class="text-center" style="margin: auto;">〜</div>
+              <div class="input-group entry_time date ml-3" id="datetimepicker6">
+                <%= text_field_tag "tournament_details[schedule_end_time]" %>
+                <span class="input-group-append">
+                  <span class="input-group-text"><i class="fa fa-clock" aria-hidden="true"></i></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="form-holder col-md-8 " style="margin-top: 10px;">
+            <%= link_to "#", class: "btn btn-xl btn-outline-info" do %>
+              <span class="fas fa-plus-circle"></span>
+              追加
+            <% end %>
+          </div>
+      
+          </div>
+
+          <div class="form-holder col-md-8 mt-3" style="margin-bottom: 18px">
+            <%= f.submit "登録", class: "btn btn-primary" %>
+          </div>
+
+          </div>
+      </div> <!-- container -->
+    </div> <!-- l-tournament-index-content-block -->
+  </div>  <!-- container -->
+<% end %>
+
+<script>
+  $(function(){
+    $fileField = $('#file')
+  
+    // 選択された画像を取得し表示
+    $($fileField).on('change', $fileField, function(e) {
+      file = e.target.files[0]
+      reader = new FileReader(),
+      $preview = $("#img_field");
+  
+      reader.onload = (function(file) {
+        return function(e) {
+          $preview.empty();
+
+          if (file.name.toUpperCase().match(/\.(PDF)$/i)) {
+            $preview.append($('<embed></embed>').attr({
+              type: "application/pdf",
+              src: e.target.result,
+              width: "100%",
+              height: '100%',
+              class: "preview",
+              title: file.name
+            }));
+          } else {
+            $preview.append($('<img>').attr({
+              src: e.target.result,
+              width: "100%",
+              height: '100%',
+              class: "preview",
+              title: file.name
+            }));
+          }
+        };
+      })(file);
+      reader.readAsDataURL(file);
+    });
+  });
+
+  $(function () {
+    $('#datetimepicker1').datetimepicker({
+        dayViewHeaderFormat: 'YYYY年 MMMM',
+        tooltips: {
+            close: '閉じる',
+            selectMonth: '月を選択',
+            prevMonth: '前月',
+            nextMonth: '次月',
+            selectYear: '年を選択',
+            prevYear: '前年',
+            nextYear: '次年',
+            selectTime: '時間を選択',
+            selectDate: '日付を選択',
+            prevDecade: '前期間',
+            nextDecade: '次期間',
+            selectDecade: '期間を選択',
+            prevCentury: '前世紀',
+            nextCentury: '次世紀'
+        },
+        format: 'YYYY/MM/DD',
+        locale: 'ja',
+        showClose: true
+    });
+    $('#datetimepicker2').datetimepicker({
+        tooltips: {
+            close: '閉じる',
+            pickHour: '時間を取得',
+            incrementHour: '時間を増加',
+            decrementHour: '時間を減少',
+            pickMinute: '分を取得',
+            incrementMinute: '分を増加',
+            decrementMinute: '分を減少',
+            pickSecond: '秒を取得',
+            incrementSecond: '秒を増加',
+            decrementSecond: '秒を減少',
+            togglePeriod: '午前/午後切替',
+            selectTime: '時間を選択'
+        },
+        format: 'HH:mm',
+        locale: 'ja',
+        showClose: true
+    });
+    $('#datetimepicker3').datetimepicker({
+        dayViewHeaderFormat: 'YYYY年 MMMM',
+        tooltips: {
+            close: '閉じる',
+            selectMonth: '月を選択',
+            prevMonth: '前月',
+            nextMonth: '次月',
+            selectYear: '年を選択',
+            prevYear: '前年',
+            nextYear: '次年',
+            selectTime: '時間を選択',
+            selectDate: '日付を選択',
+            prevDecade: '前期間',
+            nextDecade: '次期間',
+            selectDecade: '期間を選択',
+            prevCentury: '前世紀',
+            nextCentury: '次世紀'
+        },
+        format: 'YYYY/MM/DD',
+        locale: 'ja',
+        showClose: true
+    });
+    $('#datetimepicker4').datetimepicker({
+        tooltips: {
+            close: '閉じる',
+            pickHour: '時間を取得',
+            incrementHour: '時間を増加',
+            decrementHour: '時間を減少',
+            pickMinute: '分を取得',
+            incrementMinute: '分を増加',
+            decrementMinute: '分を減少',
+            pickSecond: '秒を取得',
+            incrementSecond: '秒を増加',
+            decrementSecond: '秒を減少',
+            togglePeriod: '午前/午後切替',
+            selectTime: '時間を選択'
+        },
+        format: 'HH:mm',
+        locale: 'ja',
+        showClose: true
+    });
+    $('#datetimepicker5').datetimepicker({
+        tooltips: {
+            close: '閉じる',
+            pickHour: '時間を取得',
+            incrementHour: '時間を増加',
+            decrementHour: '時間を減少',
+            pickMinute: '分を取得',
+            incrementMinute: '分を増加',
+            decrementMinute: '分を減少',
+            pickSecond: '秒を取得',
+            incrementSecond: '秒を増加',
+            decrementSecond: '秒を減少',
+            togglePeriod: '午前/午後切替',
+            selectTime: '時間を選択'
+        },
+        format: 'HH:mm',
+        locale: 'ja',
+        showClose: true
+    });
+    $('#datetimepicker6').datetimepicker({
+        tooltips: {
+            close: '閉じる',
+            pickHour: '時間を取得',
+            incrementHour: '時間を増加',
+            decrementHour: '時間を減少',
+            pickMinute: '分を取得',
+            incrementMinute: '分を増加',
+            decrementMinute: '分を減少',
+            pickSecond: '秒を取得',
+            incrementSecond: '秒を増加',
+            decrementSecond: '秒を減少',
+            togglePeriod: '午前/午後切替',
+            selectTime: '時間を選択'
+        },
+        format: 'HH:mm',
+        locale: 'ja',
+        showClose: true
+    });
+    $('#datetimepicker7').datetimepicker({
+      dayViewHeaderFormat: 'YYYY年 MMMM',
+      tooltips: {
+          close: '閉じる',
+          selectMonth: '月を選択',
+          prevMonth: '前月',
+          nextMonth: '次月',
+          selectYear: '年を選択',
+          prevYear: '前年',
+          nextYear: '次年',
+          selectTime: '時間を選択',
+          selectDate: '日付を選択',
+          prevDecade: '前期間',
+          nextDecade: '次期間',
+          selectDecade: '期間を選択',
+          prevCentury: '前世紀',
+          nextCentury: '次世紀'
+      },
+      format: 'YYYY/MM/DD',
+      locale: 'ja',
+      showClose: true
+  });
+  });
+</script>

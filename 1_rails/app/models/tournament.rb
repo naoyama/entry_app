@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class Tournament < ApplicationRecord
+  has_one_attached :image
   belongs_to :tournament_master
   WEEKS = ["月", "火", "水", "木", "金", "土", "日"]
 

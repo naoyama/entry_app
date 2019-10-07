@@ -29,7 +29,9 @@
 *----------------------------------------------------------*/
 @import "utility/utility";
 
-@import "bootstrap-overrides";
-
 @import "bootstrap";
+@import "bootstrap-overrides";
 @import "material-design-iconic-font";
+
+@import "font-awesome-sprockets";
+@import "font-awesome";

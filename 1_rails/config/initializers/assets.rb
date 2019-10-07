@@ -17,7 +17,8 @@ Rails.application.config.assets.paths << Rails.root.join("app", "assets", "fonts
 
 # 各画面系のCSS
 Rails.application.config.assets.precompile += %w( layout/* )
+Rails.application.config.assets.precompile += ["bootstrap-datetimepicker.css"]
 
 Rails.application.config.assets.precompile += [
-  "jquery.steps.js"
+  "jquery.steps.js", "bootstrap-datetimepicker.js"
 ]

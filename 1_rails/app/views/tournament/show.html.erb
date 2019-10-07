@@ -6,7 +6,13 @@
   <div class="l-tournament-show-content-block">
     <div>
       <%# 画像 %>
-      <%= image_tag 'sample.jpg', class: "l-tournament-show-content-block--img" %>
+      <% if @tournament.image.attached? && @tournament.image.filename.to_s.include?("pdf") %>
+        <embed src="<%= rails_blob_path(@tournament.image) %>" type="application/pdf" width="100%" height="500px"></embed>
+      <% elsif @tournament.image.attached? %>
+        <%= image_tag @tournament.image, class: "l-tournament-show-content-block--img" %>
+      <% else %>
+        <%= image_tag 'sample.jpg', class: "l-tournament-show-content-block--img" %>
+      <% end %>
     </div>
     <div class="col-md-6 table-responsive">
       <table class="table">
