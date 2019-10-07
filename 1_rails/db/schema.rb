@@ -46,6 +46,7 @@ ActiveRecord::Schema.define(version: 2019_08_12_014743) do
   create_table "tournament_masters", options: "ENGINE=InnoDB DEFAULT CHARSET=utf8", force: :cascade do |t|
     t.string "name", null: false
     t.integer "start_year", null: false
+    t.text "image"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -56,8 +57,8 @@ ActiveRecord::Schema.define(version: 2019_08_12_014743) do
     t.integer "held_times", default: 0
     t.integer "division", default: 0
     t.integer "kind", default: 0
-    t.text "schedule"
-    t.integer "rainy", default: 1
+    t.text "schedule", null: false
+    t.integer "rainy", default: 0
     t.datetime "application_start_date", null: false
     t.datetime "application_end_date", null: false
     t.datetime "created_at", null: false
@@ -68,7 +69,7 @@ ActiveRecord::Schema.define(version: 2019_08_12_014743) do
   create_table "users", options: "ENGINE=InnoDB DEFAULT CHARSET=utf8", force: :cascade do |t|
     t.text "name", null: false
     t.text "name_kana", null: false
-    t.date "birtheday", null: false
+    t.date "birthday", null: false
     t.text "phone", null: false
     t.text "email", null: false
     t.text "belong"
