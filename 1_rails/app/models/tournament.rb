@@ -3,6 +3,7 @@
 class Tournament < ApplicationRecord
   has_one_attached :image
   belongs_to :tournament_master
+  has_many :tournament_detail, dependent: :destroy
   WEEKS = ["月", "火", "水", "木", "金", "土", "日"]
 
   def schedule_date

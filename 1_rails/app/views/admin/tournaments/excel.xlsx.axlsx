@@ -1,0 +1,26 @@
+wb = xlsx_package.workbook
+wb.styles do |style|
+    # スタイルの設定につては以下を参照
+    # https://www.rubydoc.info/github/randym/axlsx/Axlsx%2FStyles:add_style
+    wb.add_worksheet(name: @tournament_details.item_master.name) do |sheet|
+ 
+        styles = {
+            header: wb.styles.add_style(bg_color: 'A4C6FF', sz: 12),
+            cell: wb.styles.add_style(bg_color: 'DDDDDD', :border=> {:style => :thin, :color => "000000", :edges => [:bottom]}, sz: 12),
+        }
+ 
+        sheet.add_row do |row|
+            row.add_cell('名前', style: styles[:header])
+            row.add_cell('年齢', style: styles[:header])
+            row.add_cell('電話番号', style: styles[:header])
+        end
+ 
+        @users.each do |user|
+            sheet.add_row do |row|
+                row.add_cell(user[:name], style: styles[:cell])
+                row.add_cell(user[:age], style: styles[:cell])
+                row.add_cell(user[:tel], style: styles[:cell])
+            end
+        end
+    end
+end

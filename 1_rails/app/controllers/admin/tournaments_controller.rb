@@ -9,6 +9,7 @@ class Admin::TournamentsController < ApplicationController
     @name_list = TournamentMaster.all
     @item_masters = ItemMaster.all
     @categorys = CategoryMaster.all
+    render action: :info if params[:mode].present?
   end
   def edit
     @tournament = Tournament.find(params[:id])
@@ -33,9 +34,13 @@ class Admin::TournamentsController < ApplicationController
     tournament_detail.capacity = params[:tournament_details][:capacity]
     tournament_detail.fee = params[:tournament_details][:fee]
     tournament_detail.schedule = DateTime.parse(params[:tournament][:schedule])
-    tournament_detail.schedule_start_time = DateTime.parse(params[:tournament_details][:schedule_start_time])
-    tournament_detail.schedule_end_time = DateTime.parse(params[:tournament_details][:schedule_end_time])
-    tournament_detail.save
+    if params[:tournament_details][:schedule_start_time].present?
+      tournament_detail.schedule_start_time = DateTime.parse(params[:tournament_details][:schedule_start_time])
+    end
+    if params[:tournament_details][:schedule_end_time].present?
+      tournament_detail.schedule_end_time = DateTime.parse(params[:tournament_details][:schedule_end_time])
+    end
+    tournament_detail.save!
 
     redirect_to admin_tournaments_path
   end
@@ -46,5 +51,22 @@ class Admin::TournamentsController < ApplicationController
   end
   # Excel出力
   def excel
+    @tournament_details = TournamentDetail.find(params[:id])
+    @users = [
+      {name: "田中一郎", age: 10, tel: "012-3456-7890"},
+      {name: "田中一郎", age: 10, tel: "012-3456-7890"},
+      {name: "田中一郎", age: 10, tel: "012-3456-7890"},
+      {name: "田中一郎", age: 10, tel: "012-3456-7890"},
+      {name: "田中一郎", age: 10, tel: "012-3456-7890"},
+      {name: "田中一郎", age: 10, tel: "012-3456-7890"},
+      {name: "田中一郎", age: 10, tel: "012-3456-7890"},
+      {name: "田中一郎", age: 10, tel: "012-3456-7890"}
+    ]
+    respond_to do |format|
+      format.html
+      format.xlsx {
+          response.headers['Content-Disposition'] = "attachment; filename=#{@tournament_details.tournament.tournament_master.name}_#{@tournament_details.item_master.name}.xlsx"
+      }
+    end
   end
 end

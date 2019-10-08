@@ -2,7 +2,8 @@
 
 class TournamentDetail < ApplicationRecord
   belongs_to :item_master
-  belongs_to :category_master
+  belongs_to :category_master, optional: true
+  belongs_to :tournament
 
   def start_time
     return nil if schedule_start_time.blank?

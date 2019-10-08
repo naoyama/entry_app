@@ -17,7 +17,9 @@
               <% if @tournament.kind == 1 %>
               <th scope="col">時間</th>
               <% end %>
+              <th scope="col">定員</th>
               <th scope="col">エントリー数</th>
+              <th scope="col">キャンセル待ち</th>
               <th scope="col"></th>
             </tr>
           </thead>
@@ -29,9 +31,11 @@
                 <% if @tournament.kind == 1 %>
                   <td scope="row"><%= t.schedule_start_time.strftime("%H:%M") %>〜<%= t.schedule_end_time.strftime("%H:%M") %></td>
                 <% end %>
+                <td scope="col"><%= t.capacity %>名</td>
                 <td scope="col"><%= random.rand(1..12) %>名</td>
+                <td scope="col">0名</td>
                 <td scope="col" class="text-right">
-                  <%= link_to "Excel出力", admin_tournament_path, class: "btn btn-success" %>
+                  <%= link_to "Excel出力", excel_admin_tournaments_path(format: :xlsx, id: t.id), class: "btn btn-success" %>
                 </td>
               </tr>
             <% end %>
