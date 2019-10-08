@@ -1,3 +1,14 @@
+GIT
+  remote: https://github.com/randym/axlsx.git
+  revision: c8ac844572b25fda358cc01d2104720c4c42f450
+  ref: c8ac844
+  specs:
+    axlsx (2.1.0.pre)
+      htmlentities (~> 4.3.4)
+      mimemagic (~> 0.3)
+      nokogiri (>= 1.6.6)
+      rubyzip (>= 1.2.1)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -50,6 +61,9 @@ GEM
     ast (2.4.0)
     autoprefixer-rails (9.5.1.1)
       execjs
+    axlsx_rails (0.6.0)
+      actionpack (>= 3.1)
+      caxlsx (>= 3.0)
     bindex (0.7.0)
     bootsnap (1.4.4)
       msgpack (~> 1.0)
@@ -70,6 +84,11 @@ GEM
       regexp_parser (~> 1.2)
       uglifier
       xpath (~> 3.2)
+    caxlsx (3.0.0)
+      htmlentities (~> 4.3, >= 4.3.4)
+      mimemagic (~> 0.3)
+      nokogiri (~> 1.8, >= 1.8.2)
+      rubyzip (~> 1.2, >= 1.2.1)
     childprocess (1.0.1)
       rake (< 13.0)
     chromedriver-helper (2.1.1)
@@ -91,6 +110,7 @@ GEM
       sassc (>= 1.11)
     globalid (0.4.2)
       activesupport (>= 4.2.0)
+    htmlentities (4.3.4)
     i18n (1.6.0)
       concurrent-ruby (~> 1.0)
     io-like (0.3.0)
@@ -256,6 +276,8 @@ PLATFORMS
 
 DEPENDENCIES
   autoprefixer-rails
+  axlsx!
+  axlsx_rails
   bootsnap (>= 1.1.0)
   bootstrap (~> 4.3.1)
   bootstrap3-datetimepicker-rails (~> 4.17.37)
@@ -274,6 +296,7 @@ DEPENDENCIES
   puma (~> 3.11)
   rails (~> 5.2.3)
   rubocop
+  rubyzip (>= 1.2.1)
   sass-rails (~> 5.0)
   selenium-webdriver
   spring

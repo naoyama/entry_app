@@ -14,13 +14,13 @@ class Tournament < ApplicationRecord
   def start_date
     return nil if application_start_date.blank?
     index = application_start_date.strftime("%u").to_i
-    application_start_date.strftime("%Y/%m/%d(#{Tournament::WEEKS[index - 1]})")
+    application_start_date.strftime("%Y/%m/%d(#{Tournament::WEEKS[index - 1]}) %H:%M")
   end
 
   def end_date
     return nil if application_end_date.blank?
     index = application_end_date.strftime("%u").to_i
-    application_end_date.strftime("%Y/%m/%d(#{Tournament::WEEKS[index - 1]})")
+    application_end_date.strftime("%Y/%m/%d(#{Tournament::WEEKS[index - 1]}) %H:%M")
   end
 
   def rainy_flg

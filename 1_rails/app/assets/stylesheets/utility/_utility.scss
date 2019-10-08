@@ -1,5 +1,8 @@
 .content-block {
+  box-sizing: border-box;/*←全て含めてmin-height:100vhに*/
   margin-top: 76px;
+  min-height: calc(100vh - 106px);
+  padding-bottom: 72px;/*←footerの高さ*/
   position: relative;
   @media (min-width: 992px) {
     margin-top: 106px;

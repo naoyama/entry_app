@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class TournamentDetail < ApplicationRecord
+  belongs_to :item_master
+  belongs_to :category_master
 
   def start_time
     return nil if schedule_start_time.blank?

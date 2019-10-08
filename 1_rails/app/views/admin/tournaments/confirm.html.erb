@@ -1,0 +1,73 @@
+<%= stylesheet_link_tag 'layout/admin/tournament/new', media: 'all', 'data-turbolinks-track': 'reload' %>
+
+<%= form_for(@tournament, url: admin_tournaments_path) do |f| %>
+  <div class="container">
+    <div class="l-tournament-show-block--title">エントリー状況確認画面</div>
+
+    <div class="l-tournament-show-content-block">
+      <div class="container">
+        <div class="form-holder col-md-8 mt-3 h3">
+          <%= @tournament.tournament_master.name %>
+        </div>
+
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th scope="col">クラス・種目</th>
+              <% if @tournament.kind == 1 %>
+              <th scope="col">時間</th>
+              <% end %>
+              <th scope="col">エントリー数</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% random = Random.new %>
+            <% @tournament_details.each_with_index do |t, index| %>
+              <tr style="<%= index == 0 ? 'background: #ffdf7e;' : '' %>">
+                <td scope="row"><%= t.item_master.name %></td>
+                <% if @tournament.kind == 1 %>
+                  <td scope="row"><%= t.schedule_start_time.strftime("%H:%M") %>〜<%= t.schedule_end_time.strftime("%H:%M") %></td>
+                <% end %>
+                <td scope="col"><%= random.rand(1..12) %>名</td>
+                <td scope="col" class="text-right">
+                  <%= link_to "Excel出力", admin_tournament_path, class: "btn btn-success" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+
+        <div class="h5 mt-4 mb-4">申込一覧</div>
+
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th scope="col">申込者名</th>
+              <th scope="col">年齢</th>
+              <th scope="col">性別</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% ["田中一郎", "上田和樹", "阿部弘", "西岡琢磨", "中山佑"].each_with_index do |t, index| %>
+              <tr>
+                <td scope="col"><%= t %></td>
+                <td scope="col"><%= random.rand(4..12) %>歳</td>
+                <td scope="col">男</td>
+                <td scope="col" class="text-right">
+                  <%= link_to "詳細", admin_tournament_path, class: "btn btn-info mr-2" %>
+                  <%= link_to "取消", admin_tournament_path, class: "btn btn-danger" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+
+        <div class="h5 mt-4 mb-4">キャンセル待ち一覧</div>
+        <div class="mt-4 mb-4">キャンセル待ちなし</div>
+
+      </div> <!-- container -->
+    </div> <!-- l-tournament-index-content-block -->
+  </div>  <!-- container -->
+<% end %>

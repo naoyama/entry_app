@@ -18,7 +18,14 @@ Rails.application.routes.draw do
   # 管理者画面
   namespace "admin" do
     get "/login", to: "users#login"
-    resources :tournaments
+    resources :tournaments do
+      member do
+        get :confirm
+      end
+      collection do
+        get :excel
+      end
+    end
     resources :users
   end
 

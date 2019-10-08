@@ -34,6 +34,16 @@
             </div>
           </div>
 
+          <div class="form-holder col-md-8 mt-3">
+            <div class="input-group date" id="datetimepicker7">
+                <label for="datetimepicker7" class="pt-2 pr-2">日程*</label>
+                <%= text_field_tag "tournament[schedule]" %>
+                <span class="input-group-append">
+                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                </span>
+            </div>
+          </div>
+
           <div class="input-group col-md-8 mt-3">
             <div class="input-group entry_time date" id="datetimepicker1">
                 <label for="datetimepicker1" class="pt-2 pr-2">申込開始日付*</label>
@@ -69,15 +79,6 @@
           <div class="input-group col-md-12 mt-3">
             <div class="l-tournament-show-title">
               <p class="text-primary">クラス・種目</p>
-            </div>
-            <div class="input-group col-md-8 mt-3">
-              <div class="input-group entry_time date" id="datetimepicker7">
-                  <label for="datetimepicker7" class="pt-2 pr-2">日程*</label>
-                  <%= text_field_tag "tournament_details[schedule]" %>
-                  <span class="input-group-append">
-                      <span class="input-group-text"><i class="fa fa-calendar"></i></span>
-                  </span>
-              </div>
             </div>
             <div class="form-holder col-md-8 mt-3">
               <label for="">
