@@ -25,3 +25,6 @@
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
+
+/2_mysql/mysql_data/*
+!/2_mysql/mysql_data/.keep
